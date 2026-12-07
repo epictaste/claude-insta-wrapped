@@ -1,11 +1,13 @@
 #!/usr/bin/env node
 // Rechnet aus einem Instagram-Datenexport (JSON) die Zahlen für das Insta Wrapped.
-// Aufruf: node rechnen.mjs <export-ordner> <ausgabe.json> [--jahr 2026] [--reels N] [--handle name]
+// Aufruf: node rechnen.mjs <export-ordner> <ausgabe.json> [--jahr 2026] [--reels N] [--handle name] [--typ Name] [--ohne Creator,Serie] [--html vorschau.html]
 // Nur echte Zahlen aus dem Export. Fehlt etwas, bleibt das Feld null und die Slide fällt weg.
 // DMs (your_instagram_activity/messages) werden nie gelesen.
 
 import fs from 'node:fs';
 import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {bauSlides, SLIDE_NAMEN, vorschauZeile} from './slides.mjs';
 
 const args = process.argv.slice(2);
 const opt = (name) => {
@@ -186,6 +188,7 @@ if (!postTage.length && reels.length) {
 	postTage = reels.map((r) => r.tag);
 	anzahlReels = reels.length;
 }
+let pauseNr = null;
 const reelsOverride = opt('reels');
 if (postTage.length) {
 	const zaehlTage = profilTage ?? postTage;
@@ -220,6 +223,7 @@ if (postTage.length) {
 	}
 	ergebnis.serie = {tage: best.laenge, ab: datumText(nrTag(best.start)), bis: datumText(nrTag(best.start + best.laenge - 1))};
 	ergebnis.pause = pause.start === null ? null : {tage: pause.tage, ab: datumText(nrTag(pause.start))};
+	if (pause.start !== null) pauseNr = pause;
 }
 
 // ---------- Follower ----------
@@ -295,20 +299,110 @@ if (handle) {
 	if (alle) ergebnis.antworten = {eigene, alle};
 }
 
+// ---------- Lieblings-Creator ----------
+// Der Account, mit dem der Nutzer am meisten zu tun hatte. Bewusstes zählt mehr (Speichern, Kommentieren, Liken),
+// Anschauen weniger. Die Listen im Export decken unterschiedliche Zeiträume ab, deshalb alles zusammen.
+{
+	const eigentuemer = (e) => {
+		let a = null;
+		for (const lv of e.label_values ?? []) {
+			if (/benutzername|username/i.test(lv.label ?? lv.title ?? '') && lv.value) a = lv.value;
+			for (const inner of lv.dict ?? []) for (const x of inner.dict ?? []) if (/benutzername|username/i.test(x.label ?? '')) a = x.value;
+		}
+		return a || e.title || null;
+	};
+	const quellen = [
+		{art: 'gespeichert', muster: /saved\/saved_posts\.json$/, gewicht: 3},
+		{art: 'likes', muster: /likes\/liked_posts\.json$/, gewicht: 2},
+		{art: 'storys', muster: /story_interactions\/stories_viewed\.json$/, gewicht: 1},
+		{art: 'videos', muster: /ads_and_topics\/videos_watched\.json$/, gewicht: 1},
+		{art: 'posts', muster: /ads_and_topics\/posts_viewed\.json$/, gewicht: 1},
+	];
+	const konten = {};
+	const zaehle = (acc, art, gewicht) => {
+		if (!acc || acc === handle) return;
+		const k = (konten[acc] ??= {punkte: 0});
+		k[art] = (k[art] ?? 0) + 1;
+		k.punkte += gewicht;
+	};
+	for (const q of quellen) {
+		for (const p of finde(q.muster)) {
+			const d = lies(p);
+			const liste = Array.isArray(d) ? d : d.saved_saved_media ?? d.likes_media_likes ?? Object.values(d).flat();
+			for (const e of liste) if (e && typeof e === 'object') zaehle(eigentuemer(e), q.art, q.gewicht);
+		}
+	}
+	for (const p of finde(/comments\/post_comments_\d+\.json$/)) {
+		for (const e of lies(p)) zaehle(wert(e.string_map_data, /media owner|eigent/i), 'kommentare', 3);
+	}
+	const top = Object.entries(konten).sort((a, b) => b[1].punkte - a[1].punkte)[0];
+	if (top && top[1].punkte >= 5) {
+		const {punkte, ...arten} = top[1];
+		ergebnis.lieblingsCreator = {handle: top[0], ...arten};
+	}
+}
+
+// ---------- Werte für die Typen ----------
+const de = (n) => n.toLocaleString('de-DE');
+let comeback = null;
+if (reels.length && pauseNr) {
+	const vor = reels.filter((x) => tagNr(x.tag) < pauseNr.start);
+	const nach = reels.filter((x) => tagNr(x.tag) >= pauseNr.start + pauseNr.tage);
+	const summe = (l) => l.reduce((s2, x) => s2 + x.views, 0);
+	if (vor.length && nach.length) comeback = {vor: summe(vor), nach: summe(nach), besser: summe(nach) / nach.length >= 2 * (summe(vor) / vor.length)};
+}
+const halb1 = reels.filter((x) => Number(x.tag.slice(5, 7)) <= 6);
+const halb2 = reels.filter((x) => Number(x.tag.slice(5, 7)) > 6);
+const views1 = halb1.reduce((s2, x) => s2 + x.views, 0);
+const views2 = halb2.reduce((s2, x) => s2 + x.views, 0);
+const kommentareGesamt = reels.reduce((s2, x) => s2 + x.kommentare, 0);
+
 // ---------- Insta-Typ (feste Regeln, Reihenfolge = Vorrang) ----------
 const r = ergebnis;
 const typen = [
 	{name: 'Der Viral-Glückspilz', wenn: () => r.topReel && r.views && r.topReel.views / r.views >= 0.25, warum: () => `Ein Reel brachte ${Math.round((r.topReel.views / r.views) * 100)} % all deiner Views.`},
+	{name: 'Das Comeback', wenn: () => r.pause && r.pause.tage >= 21 && comeback?.besser, warum: () => `${r.pause.tage} Tage Pause. Davor ${de(comeback.vor)} Views, danach ${de(comeback.nach)}.`},
+	{name: 'Der Hook-Tüftler', wenn: () => r.reels && r.reels.testreels >= 30, warum: () => `${de(r.reels.testreels)} Testreels. Du überlässt nichts dem Zufall.`},
+	{name: 'Der Spätzünder', wenn: () => halb1.length >= 3 && views2 >= 5 * Math.max(views1, 1), warum: () => `Erst leise, dann laut: ${de(views2)} Views ab Juli.`},
+	{name: 'Der Kommentar-Magnet', wenn: () => r.views && kommentareGesamt >= 300 && kommentareGesamt / r.views >= 0.02, warum: () => `${de(kommentareGesamt)} Kommentare unter deinen Reels.`},
+	{name: 'Der Community-Kümmerer', wenn: () => r.antworten && r.antworten.eigene >= 500, warum: () => `${de(r.antworten.eigene)} Antworten unter deinen eigenen Posts. Du lässt keinen hängen.`},
 	{name: 'Der Dauersender', wenn: () => r.reels && r.serie && (r.reels.anzahl >= 100 || r.serie.tage >= 14), warum: () => `${r.reels.anzahl} Reels und ${r.serie.tage} Tage am Stück.`},
 	{name: 'Die Nachteule', wenn: () => r.wochentag && r.wochentag.besteStunde >= 21, warum: () => `Deine Reels laufen um ${r.wochentag.besteStunde} Uhr am besten.`},
 	{name: 'Der Frühaufsteher', wenn: () => r.wochentag && r.wochentag.besteStunde < 9, warum: () => `Deine Reels laufen um ${r.wochentag.besteStunde} Uhr morgens am besten.`},
-	{name: 'Das Comeback', wenn: () => r.pause && r.pause.tage >= 21, warum: () => `${r.pause.tage} Tage Pause, und trotzdem weitergemacht.`},
-	{name: 'Der Sammler', wenn: () => r.gespeichert && r.gespeichert.anzahl >= 300, warum: () => `${r.gespeichert.anzahl} gespeicherte Posts.`},
-	{name: 'Der Durchstarter', wenn: () => true, warum: () => (r.views ? `${r.views.toLocaleString('de-DE')} Views in einem Jahr.` : 'Du hast angefangen. Das ist mehr als die meisten.')},
+	{name: 'Der Sammler', wenn: () => r.gespeichert && r.gespeichert.anzahl >= 300, warum: () => `${de(r.gespeichert.anzahl)} gespeicherte Posts.`},
+	{name: 'Der Durchstarter', wenn: () => true, warum: () => (r.views ? `${de(r.views)} Views in einem Jahr.` : 'Du hast angefangen. Das ist mehr als die meisten.')},
 ];
-const typ = typen.find((t) => t.wenn());
-ergebnis.typ = {name: typ.name, warum: typ.warum()};
+const passend = typen.filter((t) => t.wenn());
+const gewuenscht = opt('typ') ? passend.find((t) => t.name.toLowerCase().includes(opt('typ').toLowerCase())) : null;
+const typ = gewuenscht ?? passend[0];
+ergebnis.typ = {name: typ.name, warum: typ.warum(), passend: passend.map((t) => ({name: t.name, warum: t.warum()}))};
+
+// ---------- Slides bauen, abgewählte rausnehmen ----------
+const ohne = (opt('ohne') ?? '').split(',').map((x) => x.trim().toLowerCase()).filter(Boolean);
+const unbekannt = ohne.filter((x) => !Object.keys(SLIDE_NAMEN).some((k) => k.toLowerCase() === x));
+if (unbekannt.length) console.error(`Unbekannte Slide bei --ohne: ${unbekannt.join(', ')}. Möglich: ${Object.keys(SLIDE_NAMEN).join(', ')}`);
+ergebnis.slides = bauSlides(ergebnis).filter((sl) => !ohne.includes(sl.id.toLowerCase()));
 
 fs.mkdirSync(path.dirname(path.resolve(ausgabe)), {recursive: true});
 fs.writeFileSync(ausgabe, JSON.stringify(ergebnis, null, 2));
-console.log(JSON.stringify(ergebnis, null, 2));
+
+// ---------- Browser-Vorschau (eine HTML-Datei mit Player und Ton) ----------
+const htmlZiel = opt('html');
+if (htmlZiel) {
+	const vorlage = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'vorschau', 'vorlage.html');
+	const daten = JSON.stringify({jahr: JAHR, handle: handle ?? null, slides: ergebnis.slides}).replace(/</g, '\\u003c');
+	const html = fs.readFileSync(vorlage, 'utf8').replace('/*__DATEN__*/null', () => daten);
+	fs.mkdirSync(path.dirname(path.resolve(htmlZiel)), {recursive: true});
+	fs.writeFileSync(htmlZiel, html);
+}
+
+// ---------- Vorschau für den Chat ----------
+const zeilen = [`Insta Wrapped ${JAHR}${handle ? ` für @${handle}` : ''}: ${ergebnis.slides.length} Slides`, ''];
+ergebnis.slides.forEach((sl, i) => zeilen.push(`${i + 1}. [${sl.id}] ${SLIDE_NAMEN[sl.id]}: ${vorschauZeile(sl)}`));
+zeilen.push('', 'Passende Insta-Typen (der erste ist gesetzt, anderer mit --typ):');
+for (const t of ergebnis.typ.passend) zeilen.push(`- ${t.name}: ${t.warum}`);
+const n = ergebnis.slides.length;
+zeilen.push('', `Dauer ungefähr: Karussell ${Math.ceil((n * 13) / 60)} Min, Reel ${Math.ceil((n * 9) / 60) + 1} Min, beim ersten Mal plus 1 bis 3 Min Installation.`);
+zeilen.push(`Gespeichert: ${path.resolve(ausgabe)}`);
+if (htmlZiel) zeilen.push(`Browser-Vorschau: ${path.resolve(htmlZiel)}`);
+console.log(zeilen.join('\n'));

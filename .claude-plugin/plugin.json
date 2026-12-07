@@ -1,7 +1,7 @@
 {
   "name": "insta-wrapped",
-  "version": "1.3.0",
-  "description": "Instagram Wrapped für Creator: Claude rechnet deine Zahlen aus dem Instagram-Datenexport und rendert 10 animierte Slides im Wrapped-Look, fertig fürs Karussell.",
+  "version": "1.5.0",
+  "description": "Instagram Wrapped für Creator: Claude rechnet deine Zahlen aus dem Instagram-Datenexport und zeigt dir in Sekunden bis zu 11 animierte Slides im Wrapped-Look mit Sound im Browser, auf Wunsch als MP4 fürs Karussell und als Reel.",
   "author": { "name": "Georg Kinzel" },
   "homepage": "https://github.com/epictaste/claude-insta-wrapped",
   "repository": "https://github.com/epictaste/claude-insta-wrapped",

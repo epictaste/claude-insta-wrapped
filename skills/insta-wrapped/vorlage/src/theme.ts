@@ -1,5 +1,6 @@
 import type React from 'react';
-import {continueRender, delayRender, staticFile} from 'remotion';
+import {continueRender, delayRender} from 'remotion';
+import {SCHRIFT_URL} from './assets';
 
 // Nachbau Wrapped 2026 (App-Stories, Stand Bildschirmaufnahmen 02.12.2026).
 // Spotify Mix ist nicht frei verfügbar; Archivo in voller Breite (wdth 125) und Gewicht 900 kommt am nächsten.
@@ -8,7 +9,7 @@ export const FONT = 'ArchivoWide';
 // fonts.check() liefert bei unbekannten Familien true, deshalb immer laden
 if (typeof document !== 'undefined') {
 	const handle = delayRender('Archivo laden');
-	const face = new FontFace(FONT, `url(${staticFile('fonts/Archivo-VF.ttf')})`, {
+	const face = new FontFace(FONT, `url(${SCHRIFT_URL})`, {
 		weight: '100 900',
 		stretch: '62% 125%',
 	});

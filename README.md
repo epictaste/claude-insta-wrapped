@@ -1,8 +1,8 @@
 # claude-insta-wrapped
 
-Spotify hat Wrapped, Instagram nicht. Dieser Skill baut dir eins: Claude rechnet aus deinem Instagram-Datenexport deine echten Zahlen als Creator aus und rendert 10 animierte Slides im Look von Spotify Wrapped 2026. Jede Slide ist ein eigenes MP4 (1080 × 1350, 6 Sekunden), zusammen ein Karussell zum Posten.
+Spotify hat Wrapped, Instagram nicht. Dieser Skill baut dir eins: Claude rechnet aus deinem Instagram-Datenexport deine echten Zahlen als Creator aus und rendert bis zu 11 animierte Slides im Look von Spotify Wrapped 2026, dazu eine Reel-Fassung (9:16) mit allen Slides hintereinander. Jede Slide ist ein eigenes MP4 (1080 × 1350, 6 Sekunden), zusammen ein Karussell zum Posten.
 
-**Die Slides:** Titel, Views, Top-Reel, erstes Reel, Follower, gepostete Reels, längste Serie, Glückstag, dein Insta-Typ und ein Recap mit deinen stärksten Zahlen.
+**Die Slides:** Titel, Views, Top-Reel, erstes Reel, Follower, gepostete Reels, längste Serie, Glückstag, dein Lieblings-Creator, dein Insta-Typ und ein Recap mit deinen stärksten Zahlen.
 
 ## Was du brauchst
 
@@ -21,15 +21,17 @@ In Claude Code:
 
 ## So geht's
 
-1. **Export anfordern:** Instagram → Einstellungen → Kontenübersicht → Deine Informationen und Berechtigungen → Deine Informationen exportieren. Zeitraum vom 01.01. bis heute, Format **JSON**, Medienqualität so niedrig wie möglich. Der Download-Link kommt per Mail.
+1. **Export anfordern:** Instagram → Einstellungen → Kontenübersicht → Deine Informationen und Berechtigungen → Deine Informationen exportieren. Zeitraum vom 01.01. bis heute, Format **JSON**, Medienqualität so niedrig wie möglich. Der Download-Link kommt per Mail. Hast du Claude in Chrome verbunden, klickt Claude das für dich durch, du loggst dich nur ein.
 2. **Ordner anlegen:** neuer leerer Ordner, ZIP vom Export reinlegen, Claude Code in diesem Ordner öffnen.
 3. **Sagen:** „Mach mir mein Insta Wrapped.“
 
-Claude entpackt den Export, rechnet deine Zahlen mit einem festen Skript aus, zeigt sie dir als Tabelle und rendert nach deinem OK die Slides nach `insta-wrapped/fertig/`. Deine Nachrichten (DMs) liest Claude nicht.
+Claude entpackt den Export, rechnet deine Zahlen mit einem festen Skript aus und öffnet nach ein paar Sekunden dein Wrapped im Browser: alle Slides animiert, mit Soundtrack, ohne Installation. Danach entscheidest du in einem Fragenblock: welche Slides raus, welcher Insta-Typ und ob du Videos zum Posten willst. Wenn ja, sagt Claude dir, wie lange das Bauen dauert, und legt erst nach deinem OK los. Am Ende bekommst du ein Übersichtsbild aller Slides und die Videos in `insta-wrapped/fertig/`: die Slides fürs Karussell und ein Reel mit Ton. Deine Nachrichten (DMs) liest Claude nicht.
 
 ## Wie es gebaut ist
 
-- `skills/insta-wrapped/scripts/rechnen.mjs` rechnet alle Werte aus dem Export (Zeitzone Europe/Berlin, deutsche und englische Exporte). Testreels zählen nicht als gepostete Reels.
+- `skills/insta-wrapped/scripts/rechnen.mjs` rechnet alle Werte aus dem Export (Zeitzone Europe/Berlin, deutsche und englische Exporte), `slides.mjs` macht daraus die Slide-Texte. Testreels zählen nicht als gepostete Reels.
+- `skills/insta-wrapped/vorschau/vorlage.html` ist die vorgebaute Browser-Vorschau (Remotion-Player, Schrift und Logo eingebettet). `rechnen.mjs --html` setzt deine Daten ein.
+- `skills/insta-wrapped/vorlage/musik.mjs` erzeugt den Soundtrack per Code, ohne Musikdatei und ohne Rechte-Frage. Er läuft in der Vorschau und im Reel.
 - `skills/insta-wrapped/vorlage/` ist ein [Remotion](https://www.remotion.dev)-Projekt mit dem fertigen Look: Holo-Formen per SVG-Filter, Schrift Archivo (SIL Open Font License), App-Rahmen wie in der Wrapped-Story.
 
 Remotion ist für Einzelpersonen und kleine Firmen kostenlos, siehe [Remotion-Lizenz](https://www.remotion.dev/license). Spotify und Instagram sind Marken ihrer Inhaber, dieses Projekt hat nichts mit ihnen zu tun.

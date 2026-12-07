@@ -2,10 +2,12 @@
   "name": "insta-wrapped",
   "version": "1.0.0",
   "private": true,
-  "description": "Instagram Wrapped für Creator: 11 animierte Slides im Wrapped-Look, gerendert mit Remotion",
+  "description": "Instagram Wrapped für Creator: bis zu 11 animierte Slides im Wrapped-Look, gerendert mit Remotion",
   "scripts": {
     "studio": "remotion studio src/index.ts",
-    "rendern": "node rendern.mjs"
+    "rendern": "node rendern.mjs",
+    "reel": "node reel.mjs",
+    "uebersicht": "remotion still src/index.ts Uebersicht fertig/uebersicht.png --frame=170 --timeout=90000 --log=error"
   },
   "dependencies": {
     "@remotion/cli": "4.0.424",

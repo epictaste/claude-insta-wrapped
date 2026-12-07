@@ -15,6 +15,9 @@ if (!liste.length) {
 	process.exit(1);
 }
 
+// Alte Slides aus einem früheren Lauf entfernen, sonst bleiben Dateien mit veralteter Nummer liegen
+for (const f of fs.readdirSync(ziel)) if (/^\d\d-.*\.mp4$/.test(f)) fs.rmSync(path.join(ziel, f));
+
 const fehler = [];
 for (const id of liste) {
 	const datei = path.join(ziel, `${id.toLowerCase()}.mp4`);

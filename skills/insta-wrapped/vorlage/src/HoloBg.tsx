@@ -8,6 +8,8 @@ import {BG, H, THEMEN, type ThemaName, W} from './theme';
 export type FormName = 'band' | 'wellen' | 'ringe';
 
 interface HoloProps {
+	/** Reel-Fassung: Formen laufen oben und unten weich aus, statt an der 4:5-Kante hart zu enden */
+	ausblenden?: boolean;
 	thema: ThemaName;
 	form: FormName;
 	/** 0 = Formen klein am Rand (Teaser), 1 = volle Größe (Auflösung) */
@@ -108,13 +110,18 @@ function Ringe({f, auf}: {f: number; auf: number}) {
 }
 
 /** Bewegter Holo-Hintergrund pro Slide. */
-export function HoloBg({thema, form, auf, id}: HoloProps) {
+export function HoloBg({thema, form, auf, id, ausblenden}: HoloProps) {
 	const f = useCurrentFrame();
 	const {stopps} = THEMEN[thema];
 	const fid = `holo-${id}`;
 	return (
 		<AbsoluteFill style={{backgroundColor: BG}}>
-			<svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: 'absolute'}}>
+			<svg
+				width={W}
+				height={H}
+				viewBox={`0 0 ${W} ${H}`}
+				style={{position: 'absolute', ...(ausblenden ? {maskImage: 'linear-gradient(to bottom, transparent 0, black 160px, black calc(100% - 160px), transparent 100%)'} : {})}}
+			>
 				<defs>
 					<filter id={fid} x="-30%" y="-30%" width="160%" height="160%" colorInterpolationFilters="sRGB">
 						<feGaussianBlur stdDeviation={26} result="b" />

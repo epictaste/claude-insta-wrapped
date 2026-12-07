@@ -1,5 +1,6 @@
 import React from 'react';
-import {AbsoluteFill, Easing, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Easing, Img, interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
+import {SPARK_URL} from './assets';
 import {HoloBg, type FormName} from './HoloBg';
 import {schrift, THEMEN, type ThemaName} from './theme';
 
@@ -105,7 +106,7 @@ function InstaIcon({groesse}: {groesse: number}) {
 export function LogoZeile({t}: {t: number}) {
 	return (
 		<div style={{display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 30, marginBottom: 34, opacity: t, transform: `scale(${0.8 + t * 0.2})`}}>
-			<Img src={staticFile('logos/claude-spark.svg')} style={{width: 112, height: 112}} />
+			<Img src={SPARK_URL} style={{width: 112, height: 112}} />
 			<div style={{...schrift(64, 500, 100), color: 'white', letterSpacing: 0}}>×</div>
 			<InstaIcon groesse={112} />
 		</div>
@@ -114,6 +115,8 @@ export function LogoZeile({t}: {t: number}) {
 
 // type statt interface: Remotion verlangt Record-kompatible Props
 export type StoryProps = {
+	/** Reel-Fassung, siehe HoloBg */
+	reel?: boolean;
 	thema: ThemaName;
 	form: FormName;
 	teaser: string;
@@ -145,13 +148,13 @@ export function Story(p: StoryProps) {
 
 	// Länge der längsten Zeile bestimmt die Größe: 7 Zeichen (481.256) passen bei 196 px
 	const zeichen = typeof p.gross === 'number' ? p.gross.toLocaleString('de-DE').length : Math.max(...p.gross.split('\n').map((z) => [...z].reduce((n, c) => n + (c >= 'A' && c <= 'Z' ? 1.35 : 1), 0)));
-	const grossSchrift = Math.min(250, Math.floor(1372 / zeichen));
+	const grossSchrift = Math.min(250, Math.floor((typeof p.gross === 'number' ? 1372 : 1250) / zeichen));
 
 	const hoch = (t: number): React.CSSProperties => ({opacity: t, transform: `translateY(${(1 - t) * 22}px)`});
 
 	return (
 		<AbsoluteFill>
-			<HoloBg thema={p.thema} form={p.form} auf={auf} id={p.thema + p.form} />
+			<HoloBg thema={p.thema} form={p.form} auf={auf} id={p.thema + p.form} ausblenden={p.reel} />
 			<AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', textAlign: 'center', padding: '0 90px', color: farbe}}>
 				<div style={{position: 'absolute', left: 90, right: 90, ...hoch(teaserRein), opacity: teaserRein * teaserRaus}}>
 					<div style={{...schrift(66, 900), maxWidth: 820, margin: '0 auto', textWrap: 'balance'}}>{p.teaser}</div>

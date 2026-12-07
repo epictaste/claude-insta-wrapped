@@ -4,18 +4,270 @@
   "quelle": {},
   "handle": "dein.handle",
   "views": 125400,
-  "ersterReel": {"tag": "2026-02-03", "datum": "3. Februar", "views": 312},
-  "topReel": {"tag": "2026-09-17", "datum": "17. September", "views": 18250, "kommentare": 214, "name": "GUIDE-Reel"},
+  "ersterReel": {
+    "tag": "2026-02-03",
+    "datum": "3. Februar",
+    "views": 312
+  },
+  "topReel": {
+    "tag": "2026-09-17",
+    "datum": "17. September",
+    "views": 18250,
+    "kommentare": 214,
+    "name": "GUIDE-Reel"
+  },
   "faktor": 58,
   "reelsMitInsights": 64,
-  "reelsOhneKopien": 60,
-  "wochentag": {"bester": "Dienstag", "besterSchnitt": 2840, "schwaechster": "Sonntag", "schwaechsterSchnitt": 910, "besteStunde": 18, "besteStundeSchnitt": 3120},
-  "reels": {"anzahl": 60, "mitKopien": 64, "quelle": "ohne Testreel-Kopien (gleiche Caption)", "rekordTag": {"tag": "2026-10-02", "datum": "2. Oktober", "anzahl": 3}, "postTage": 55},
-  "serie": {"tage": 9, "ab": "4. Oktober"},
-  "pause": {"tage": 26, "ab": "12. Juli"},
-  "follower": {"gesamt": 1480, "neuImJahr": 1320, "ersterImJahr": "2. Januar", "allerErster": null, "besterTag": {"tag": "2026-09-18", "datum": "18. September", "plus": 96}},
-  "gespeichert": {"anzahl": 212, "topAccount": "beispiel.account", "topAnzahl": 14},
-  "storys": {"anzahl": 640, "seit": "5. November"},
-  "antworten": {"eigene": 380, "alle": 455},
-  "typ": {"name": "Das Comeback", "warum": "26 Tage Pause, und trotzdem weitergemacht."}
+  "wochentag": {
+    "bester": "Dienstag",
+    "besterSchnitt": 2840,
+    "schwaechster": "Sonntag",
+    "schwaechsterSchnitt": 910,
+    "besteStunde": 18,
+    "besteStundeSchnitt": 3120
+  },
+  "reels": {
+    "anzahl": 60,
+    "mitTestreels": 71,
+    "testreels": 11,
+    "quelle": "Profil-Reels ohne Testreels",
+    "rekordTag": {
+      "tag": "2026-10-02",
+      "datum": "2. Oktober",
+      "anzahl": 3
+    },
+    "postTage": 55
+  },
+  "serie": {
+    "tage": 9,
+    "ab": "4. Oktober",
+    "bis": "12. Oktober"
+  },
+  "pause": {
+    "tage": 26,
+    "ab": "12. Juli"
+  },
+  "follower": {
+    "gesamt": 1480,
+    "neuImJahr": 1320,
+    "ersterImJahr": "2. Januar",
+    "allerErster": null,
+    "besterTag": {
+      "tag": "2026-09-18",
+      "datum": "18. September",
+      "plus": 96
+    }
+  },
+  "antworten": {
+    "eigene": 380,
+    "alle": 455
+  },
+  "typ": {
+    "name": "Das Comeback",
+    "warum": "26 Tage Pause. Davor 3.120 Views, danach 118.900.",
+    "passend": [
+      {
+        "name": "Das Comeback",
+        "warum": "26 Tage Pause. Davor 3.120 Views, danach 118.900."
+      },
+      {
+        "name": "Der Dauersender",
+        "warum": "60 Reels und 9 Tage am Stück."
+      }
+    ]
+  },
+  "lieblingsCreator": {
+    "handle": "beispiel.account",
+    "gespeichert": 14,
+    "storys": 31,
+    "videos": 6,
+    "posts": 9,
+    "kommentare": 2,
+    "likes": 0
+  },
+  "slides": [
+    {
+      "id": "Titel",
+      "art": "story",
+      "props": {
+        "thema": "koralle",
+        "form": "ringe",
+        "teaser": "Schnall dich an, @dein.handle",
+        "teaserKlein": "Dein Instagram-Jahr kommt.",
+        "oben": "",
+        "gross": "Instagram\nWrapped",
+        "unten": "mit Claude erstellt",
+        "klein": "Dein Jahr 2026 als Creator.",
+        "logos": true,
+        "jetztLaeuft": "Insta Wrapped 2026 · @dein.handle"
+      }
+    },
+    {
+      "id": "Views",
+      "art": "story",
+      "props": {
+        "thema": "limette",
+        "form": "band",
+        "teaser": "Deine Reels liefen dieses Jahr ziemlich oft",
+        "teaserKlein": "Wir haben mitgezählt.",
+        "oben": "Wahnsinn",
+        "gross": 125400,
+        "unten": "Views",
+        "klein": "Seit deinem ersten Reel am 3. Februar.",
+        "jetztLaeuft": "Insta Wrapped 2026 · @dein.handle"
+      }
+    },
+    {
+      "id": "TopReel",
+      "art": "story",
+      "props": {
+        "thema": "koralle",
+        "form": "band",
+        "teaser": "Ein Reel ist komplett eskaliert",
+        "teaserKlein": "Am 17. September.",
+        "oben": "Dein Top-Reel",
+        "gross": 18250,
+        "unten": "Views",
+        "klein": "Das GUIDE-Reel. Dazu 214 Kommentare.",
+        "jetztLaeuft": "Insta Wrapped 2026 · @dein.handle"
+      }
+    },
+    {
+      "id": "ErstesReel",
+      "art": "story",
+      "props": {
+        "thema": "limette",
+        "form": "ringe",
+        "teaser": "Weißt du noch, dein erstes Reel?",
+        "teaserKlein": "3. Februar.",
+        "oben": "Damals",
+        "gross": 312,
+        "unten": "Views",
+        "klein": "Dein Top-Reel hatte 58-mal so viele.",
+        "jetztLaeuft": "Insta Wrapped 2026 · @dein.handle"
+      }
+    },
+    {
+      "id": "Follower",
+      "art": "story",
+      "props": {
+        "thema": "lavendel",
+        "form": "wellen",
+        "teaser": "Am 2. Januar kam dein erster neuer Follower",
+        "teaserKlein": "Und dann ging es los.",
+        "oben": "Heute sind es",
+        "gross": 1480,
+        "unten": "Follower",
+        "klein": "Dein bester Tag war der 18. September. Plus 96 an einem Tag.",
+        "jetztLaeuft": "Insta Wrapped 2026 · @dein.handle"
+      }
+    },
+    {
+      "id": "Reels",
+      "art": "story",
+      "props": {
+        "thema": "lavendel",
+        "form": "band",
+        "teaser": "Du hast ganz schön was gedreht",
+        "teaserKlein": "Und zwar nicht wenige.",
+        "oben": "Gepostet",
+        "gross": 60,
+        "unten": "Reels",
+        "klein": "",
+        "jetztLaeuft": "Insta Wrapped 2026 · @dein.handle"
+      }
+    },
+    {
+      "id": "Serie",
+      "art": "story",
+      "props": {
+        "thema": "koralle",
+        "form": "wellen",
+        "teaser": "Du hast ziemlich durchgezogen",
+        "teaserKlein": "Fast jeden Tag.",
+        "oben": "Längste Serie",
+        "gross": 9,
+        "unten": "Tage am Stück",
+        "klein": "Vom 4. Oktober bis zum 12. Oktober. Jeden einzelnen Tag.",
+        "jetztLaeuft": "Insta Wrapped 2026 · @dein.handle"
+      }
+    },
+    {
+      "id": "Glueckstag",
+      "art": "story",
+      "props": {
+        "thema": "limette",
+        "form": "wellen",
+        "teaser": "Ein Wochentag lief besser als alle anderen",
+        "teaserKlein": "Rate mal.",
+        "oben": "Dein Glückstag",
+        "gross": "Dienstag",
+        "unten": "2.840 Views pro Reel",
+        "klein": "Mehr als 3-mal so viele wie am Sonntag. Am besten um 18 Uhr.",
+        "jetztLaeuft": "Insta Wrapped 2026 · @dein.handle"
+      }
+    },
+    {
+      "id": "Creator",
+      "art": "story",
+      "props": {
+        "thema": "koralle",
+        "form": "ringe",
+        "teaser": "Einen Account hast du dieses Jahr nicht losgelassen",
+        "teaserKlein": "Rate mal, wen.",
+        "oben": "Dein Lieblings-Creator",
+        "gross": "@beispiel.account",
+        "unten": "",
+        "klein": "31 Storys angeschaut und 14 Posts gespeichert.",
+        "jetztLaeuft": "Insta Wrapped 2026 · @dein.handle"
+      }
+    },
+    {
+      "id": "Typ",
+      "art": "story",
+      "props": {
+        "thema": "lavendel",
+        "form": "ringe",
+        "teaser": "Wir wissen jetzt, wer du bist",
+        "teaserKlein": "Laut deinen Zahlen.",
+        "oben": "Dein Insta-Typ",
+        "gross": "Das\nComeback",
+        "unten": "",
+        "klein": "26 Tage Pause. Davor 3.120 Views, danach 118.900.",
+        "jetztLaeuft": "Insta Wrapped 2026 · @dein.handle"
+      }
+    },
+    {
+      "id": "Recap",
+      "art": "recap",
+      "props": {
+        "thema": "limette",
+        "form": "band",
+        "teaser": "Das war dein 2026, @dein.handle",
+        "teaserKlein": "Gemacht mit Claude.",
+        "titel": "Instagram Wrapped 2026",
+        "kacheln": [
+          {
+            "wert": "125.400",
+            "label": "Views"
+          },
+          {
+            "wert": "1.480",
+            "label": "Follower"
+          },
+          {
+            "wert": "60",
+            "label": "Reels"
+          },
+          {
+            "wert": "9",
+            "label": "Tage am Stück"
+          }
+        ],
+        "typ": "Typ: Das Comeback",
+        "hinweis": "Dein eigenes Wrapped: georgkinzel.de/wrapped",
+        "jetztLaeuft": "Insta Wrapped 2026 · @dein.handle"
+      }
+    }
+  ]
 }

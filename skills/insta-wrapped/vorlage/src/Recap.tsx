@@ -7,6 +7,7 @@ import {schrift, THEMEN, type ThemaName} from './theme';
 const klemm = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 
 export type RecapProps = {
+	reel?: boolean;
 	thema: ThemaName;
 	form: FormName;
 	teaser: string;
@@ -33,7 +34,7 @@ export function Recap(p: RecapProps) {
 
 	return (
 		<AbsoluteFill>
-			<HoloBg thema={p.thema} form={p.form} auf={auf} id={`recap-${p.thema}`} />
+			<HoloBg thema={p.thema} form={p.form} auf={auf} id={`recap-${p.thema}`} ausblenden={p.reel} />
 			<AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', textAlign: 'center', color: farbe}}>
 				<div style={{position: 'absolute', left: 90, right: 90, ...hoch(teaserRein), opacity: teaserRein * teaserRaus}}>
 					<div style={{...schrift(66, 900), maxWidth: 820, margin: '0 auto', textWrap: 'balance'}}>{p.teaser}</div>
