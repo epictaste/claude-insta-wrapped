@@ -132,14 +132,13 @@ if (reels.length) {
 	ergebnis.faktor = erster.views > 0 ? Math.round(top.views / erster.views) : null;
 	ergebnis.reelsMitInsights = reels.length;
 
-	// Testreels tragen dieselbe Caption wie das eigentliche Reel: pro Caption nur die stärkste Fassung zählen
+	// Für den Glückstag zählt pro Caption nur die stärkste Fassung, sonst ziehen Testreels den Schnitt runter
 	const jeCaption = new Map();
 	for (const r of reels) {
 		const k = r.caption.trim() || `ohne-caption-${r.ts}`;
 		if (!jeCaption.has(k) || jeCaption.get(k).views < r.views) jeCaption.set(k, r);
 	}
 	const einzeln = [...jeCaption.values()];
-	ergebnis.reelsOhneKopien = einzeln.length;
 
 	// Glückstag: Schnitt Views pro Reel je Wochentag
 	const proTag = {};
@@ -164,23 +163,16 @@ if (reels.length) {
 }
 
 // ---------- Gepostete Reels, Serie, Pause ----------
-// Testreels markiert der Export mit media_trial (status "active"). "graduated" = wurde später allen Followern gezeigt
-// und steht auf dem Profil, zählt also als echtes Reel. Serie und Pause zählen jeden Tag mit einem Post, auch Testreels.
+// Alle Reels zählen, auch Testreels: Gepostet ist gepostet.
 let postTage = [];
-let profilTage = null;
 let anzahlReels;
-let testreels = 0;
 for (const p of finde(/your_instagram_activity\/media\/reels\.json$/)) {
 	const d = lies(p);
-	const media = [];
-	for (const e of d.ig_reels_media ?? []) for (const m of e.media ?? []) if (m.creation_timestamp && teile(m.creation_timestamp).jahr === JAHR) media.push(m);
-	anzahlReels = media.length;
-	postTage = media.map((m) => teile(m.creation_timestamp).tag);
-	if (media.some((m) => 'media_trial' in m)) {
-		const profil = media.filter((m) => !m.media_trial || m.media_trial.status === 'graduated');
-		testreels = media.length - profil.length;
-		profilTage = profil.map((m) => teile(m.creation_timestamp).tag);
-	}
+	const ts = [];
+	for (const e of d.ig_reels_media ?? []) for (const m of e.media ?? []) if (m.creation_timestamp) ts.push(m.creation_timestamp);
+	const imJahr = ts.filter((t) => teile(t).jahr === JAHR);
+	anzahlReels = imJahr.length;
+	postTage = imJahr.map((t) => teile(t).tag);
 	merke('gepostet', p);
 }
 if (!postTage.length && reels.length) {
@@ -189,21 +181,9 @@ if (!postTage.length && reels.length) {
 }
 const reelsOverride = opt('reels');
 if (postTage.length) {
-	const zaehlTage = profilTage ?? postTage;
-	ergebnis.reels = {
-		anzahl: reelsOverride ? Number(reelsOverride) : profilTage ? profilTage.length : ergebnis.reelsOhneKopien ?? anzahlReels,
-		mitTestreels: anzahlReels,
-		testreels,
-		quelle: reelsOverride
-			? 'vom Nutzer angegeben'
-			: profilTage
-				? 'Reels auf dem Profil, Testreels laut Export (media_trial) nicht gezählt'
-				: ergebnis.reelsOhneKopien
-					? 'ohne Testreel-Kopien (gleiche Caption)'
-					: 'alle Reels im Export',
-	};
+	ergebnis.reels = {anzahl: reelsOverride ? Number(reelsOverride) : anzahlReels};
 	const jeTag = {};
-	for (const t of zaehlTage) jeTag[t] = (jeTag[t] ?? 0) + 1;
+	for (const t of postTage) jeTag[t] = (jeTag[t] ?? 0) + 1;
 	const rekord = Object.entries(jeTag).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0];
 	ergebnis.reels.rekordTag = {tag: rekord[0], datum: datumText(rekord[0]), anzahl: rekord[1]};
 	ergebnis.reels.postTage = Object.keys(jeTag).length;
@@ -221,7 +201,7 @@ if (postTage.length) {
 		}
 		if (lauf.laenge > best.laenge) best = {...lauf};
 	}
-	ergebnis.serie = {tage: best.laenge, ab: datumText(nrTag(best.start))};
+	ergebnis.serie = {tage: best.laenge, ab: datumText(nrTag(best.start)), bis: datumText(nrTag(best.start + best.laenge - 1))};
 	ergebnis.pause = pause.start === null ? null : {tage: pause.tage, ab: datumText(nrTag(pause.start))};
 }
 

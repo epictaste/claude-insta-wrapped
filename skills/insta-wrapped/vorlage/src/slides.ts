@@ -85,11 +85,11 @@ if (d.reels) {
 		thema: 'lavendel',
 		form: 'band',
 		teaser: 'Du hast ganz schön was gedreht',
-		teaserKlein: d.reels.quelle === 'alle Reels im Export' ? 'Jedes einzelne gezählt.' : 'Testreels zählen nicht.',
+		teaserKlein: 'Und zwar nicht wenige.',
 		oben: 'Gepostet',
 		gross: d.reels.anzahl,
 		unten: 'Reels',
-		klein: d.reels.rekordTag.anzahl > 1 ? `Rekordtag: ${d.reels.rekordTag.datum} mit ${d.reels.rekordTag.anzahl} Reels.` : `An ${de(d.reels.postTage)} Tagen gepostet.`,
+		klein: d.reels.rekordTag.anzahl > 2 ? `Am ${d.reels.rekordTag.datum} waren es sogar ${de(d.reels.rekordTag.anzahl)} an einem Tag.` : `An ${de(d.reels.postTage)} verschiedenen Tagen.`,
 	});
 }
 
@@ -102,26 +102,29 @@ if (d.serie && d.serie.tage >= 2) {
 		oben: 'Längste Serie',
 		gross: d.serie.tage,
 		unten: 'Tage am Stück',
-		klein: `Ab dem ${d.serie.ab}.${d.pause ? ` Deine längste Pause: ${d.pause.tage} Tage ab dem ${d.pause.ab}.` : ''}`,
+		klein: `Vom ${d.serie.ab} bis zum ${d.serie.bis}. Jeden einzelnen Tag.`,
 	});
 }
 
 if (d.wochentag) {
+	const w = d.wochentag;
+	const x = w.schwaechsterSchnitt > 0 ? w.besterSchnitt / w.schwaechsterSchnitt : 0;
+	const vergleich = x >= 2 ? `${Number.isInteger(x) ? '' : 'Mehr als '}${Math.floor(x)}-mal so viele wie am ${w.schwaechster}. ` : '';
 	story('Glueckstag', {
 		thema: 'limette',
 		form: 'wellen',
 		teaser: 'Ein Wochentag lief besser als alle anderen',
 		teaserKlein: 'Rate mal.',
 		oben: 'Dein Glückstag',
-		gross: d.wochentag.bester,
-		unten: `Ø ${de(d.wochentag.besterSchnitt)} Views`,
-		klein: `${d.wochentag.schwaechster} schafft im Schnitt nur ${de(d.wochentag.schwaechsterSchnitt)}. Beste Uhrzeit: ${d.wochentag.besteStunde} Uhr.`,
+		gross: w.bester,
+		unten: `${de(w.besterSchnitt)} Views pro Reel`,
+		klein: `${vergleich}Am besten um ${w.besteStunde} Uhr.`,
 	});
 }
 
 if (d.gespeichert && d.gespeichert.anzahl > 0) {
-	const top = d.gespeichert.topAccount ? `Am meisten von @${d.gespeichert.topAccount}: ${de(d.gespeichert.topAnzahl)}.` : '';
-	const storys = d.storys ? ` Dazu ${de(d.storys.anzahl)} Storys angeschaut seit dem ${d.storys.seit}.` : '';
+	const top = d.gespeichert.topAccount ? `${de(d.gespeichert.topAnzahl)} davon von @${d.gespeichert.topAccount}.` : '';
+	const storys = d.storys ? ` Dazu ${de(d.storys.anzahl)} Storys angeschaut.` : '';
 	story('Gespeichert', {
 		thema: 'koralle',
 		form: 'ringe',

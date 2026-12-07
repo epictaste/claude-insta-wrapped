@@ -43,7 +43,7 @@ cd insta-wrapped && npm install --no-audit --no-fund
 node "$SKILL_DIR/scripts/rechnen.mjs" <export-ordner> ./insta-wrapped/src/daten.json --jahr <jahr>
 ```
 
-Das Jahr ist das laufende Jahr, außer der Nutzer will ein anderes. Zeig dem Nutzer danach alle Werte als Tabelle (Wert und Datei aus `quelle`). Frag genau eine Sache nach: ob die Reel-Zahl stimmt. Das Skript zählt die Reels auf dem Profil. Testreels erkennt es am Feld `media_trial` im Export und zählt sie nicht mit, außer Instagram hat sie später allen Followern gezeigt (`graduated`). Für Serie und Pause zählt jeder Tag mit einem Post, auch mit Testreel. Nennt der Nutzer eine andere Zahl, rechne neu mit `--reels <zahl>`.
+Das Jahr ist das laufende Jahr, außer der Nutzer will ein anderes. Zeig dem Nutzer danach alle Werte als Tabelle (Wert und Datei aus `quelle`) und hol sein OK. Alle Reels zählen, auch Testreels. Will der Nutzer trotzdem eine andere Reel-Zahl, rechne neu mit `--reels <zahl>`.
 
 Sag dem Nutzer dabei auch: Slide 9 nennt öffentlich den Account, von dem er am meisten gespeichert hat (`gespeichert.topAccount`).
 
@@ -51,6 +51,7 @@ Regeln:
 - `daten.json` schreibt nur das Skript. Trag nie eine Zahl von Hand ein, schätz nichts.
 - Nachrichten (DMs) im Export nicht öffnen, nicht auswerten.
 - Erst nach dem OK des Nutzers rendern.
+- Die Slides sind für die Follower des Nutzers: beeindruckende Zahlen, kein Statistik-Ton. Keine Hinweise zur Methode („Testreels zählen nicht“, „im Schnitt“, „Ø“) in die Slides schreiben.
 
 ### 5. Rendern
 
