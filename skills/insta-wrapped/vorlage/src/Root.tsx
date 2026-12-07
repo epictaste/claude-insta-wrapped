@@ -5,17 +5,25 @@ import {SLIDES} from './slides';
 import {Story} from './Story';
 import {FPS, H, W} from './theme';
 
-const SlideInhalt: React.FC<{s: (typeof SLIDES)[number]}> = ({s}) => (s.art === 'story' ? <Story {...s.props} reel /> : <Recap {...s.props} reel />);
+type Zeit = {start: number; tempo: number};
+const SlideInhalt: React.FC<{s: (typeof SLIDES)[number]; zeit: Zeit}> = ({s, zeit}) =>
+	s.art === 'story' ? <Story {...s.props} {...zeit} reel /> : <Recap {...s.props} {...zeit} reel />;
+
+/** Reel ist kürzer als das Karussell: erste Slide 2 s, jede weitere 4 s, Ablauf 1,5-fach. Passt zu reel.mjs (Musik). */
+const REEL_BILDER = SLIDES.map((_, i) => (i === 0 ? 60 : 120));
+const reelZeit = (s: (typeof SLIDES)[number], i: number): Zeit =>
+	// Die erste Slide steigt direkt beim Hauptteil ein, ohne Teaser-Satz
+	i === 0 ? {start: s.props.teaser ? 62 : -40, tempo: 1.5} : {start: 0, tempo: 1.5};
 
 /** Reel-Fassung: alle Slides hintereinander, 9:16, die 4:5-Slide mittig auf dem dunklen Hintergrund */
 const Reel: React.FC = () => (
 	<AbsoluteFill style={{background: '#1c1a1a'}}>
 		<Series>
-			{SLIDES.map((s) => (
-				<Series.Sequence key={s.id} durationInFrames={180}>
+			{SLIDES.map((s, i) => (
+				<Series.Sequence key={s.id} durationInFrames={REEL_BILDER[i]}>
 					<AbsoluteFill style={{justifyContent: 'center', alignItems: 'center'}}>
 						<div style={{width: W, height: H, position: 'relative', overflow: 'hidden'}}>
-							<SlideInhalt s={s} />
+							<SlideInhalt s={s} zeit={reelZeit(s, i)} />
 						</div>
 					</AbsoluteFill>
 				</Series.Sequence>
@@ -57,11 +65,11 @@ const Uebersicht: React.FC = () => (
 	</AbsoluteFill>
 );
 
-// Jede Slide ist eine eigene Composition, 6 Sekunden, 4:5 fürs Karussell. Dazu "Reel": alles hintereinander in 9:16.
+// Jede Slide ist eine eigene Composition, 6 Sekunden, 4:5 fürs Karussell. Dazu "Reel": alles hintereinander in 9:16, kürzer (2 s + je 4 s).
 export const RemotionRoot: React.FC = () => (
 	<>
 		<Composition id="Uebersicht" component={Uebersicht} durationInFrames={180} fps={FPS} width={UEB_B} height={UEB_H} />
-		<Composition id="Reel" component={Reel} durationInFrames={SLIDES.length * 180} fps={FPS} width={1080} height={1920} />
+		<Composition id="Reel" component={Reel} durationInFrames={REEL_BILDER.reduce((a, b) => a + b, 0)} fps={FPS} width={1080} height={1920} />
 		{SLIDES.map((s) =>
 			s.art === 'story' ? (
 				<Composition key={s.id} id={s.id} component={Story} durationInFrames={180} fps={FPS} width={W} height={H} defaultProps={s.props} />

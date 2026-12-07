@@ -123,22 +123,27 @@ export type StoryProps = {
 	jetztLaeuft: string;
 	/** Instagram-Logo über der Überzeile (Titel-Slide) */
 	logos?: boolean;
+	/** Reel: ab welchem Bild die Slide einsteigt und wie schnell sie läuft (1.5 = 6 s in 4 s) */
+	start?: number;
+	tempo?: number;
 };
 
 /** Eine Wrapped-Story: Teaser-Satz, Formen wachsen, Zahl erscheint. 6 Sekunden. */
 export function Story(p: StoryProps) {
-	const f = useCurrentFrame();
+	const f = (p.start ?? 0) + useCurrentFrame() * (p.tempo ?? 1);
 	const {fps} = useVideoConfig();
 	const farbe = THEMEN[p.thema].text;
 
+	// Ohne Teaser (Titel) beginnt der Hauptteil früher und ist bei Bild 30 ganz da
+	const g = p.teaser ? f : f + 100;
 	const teaserRein = interpolate(f, [4, 18], [0, 1], klemm);
 	const teaserRaus = interpolate(f, [54, 66], [1, 0], klemm);
-	const auf = spring({frame: f - 58, fps, config: {damping: 18, stiffness: 70}});
-	const oben = interpolate(f, [74, 88], [0, 1], klemm);
-	const zahlRein = spring({frame: f - 80, fps, config: {damping: 13, stiffness: 120}});
-	const zaehl = ausEase(interpolate(f, [80, 122], [0, 1], klemm));
-	const unten = interpolate(f, [104, 118], [0, 1], klemm);
-	const klein = interpolate(f, [116, 130], [0, 1], klemm);
+	const auf = spring({frame: g - 58, fps, config: {damping: 18, stiffness: 70}});
+	const oben = interpolate(g, [74, 88], [0, 1], klemm);
+	const zahlRein = spring({frame: g - 80, fps, config: {damping: 13, stiffness: 120}});
+	const zaehl = ausEase(interpolate(g, [80, 122], [0, 1], klemm));
+	const unten = interpolate(g, [104, 118], [0, 1], klemm);
+	const klein = interpolate(g, [116, 130], [0, 1], klemm);
 
 	// Länge der längsten Zeile bestimmt die Größe: 7 Zeichen (481.256) passen bei 196 px
 	const zeichen = typeof p.gross === 'number' ? p.gross.toLocaleString('de-DE').length : Math.max(...p.gross.split('\n').map((z) => [...z].reduce((n, c) => n + (c >= 'A' && c <= 'Z' ? 1.35 : 1), 0)));
@@ -154,7 +159,7 @@ export function Story(p: StoryProps) {
 					<div style={{...schrift(66, 900), maxWidth: 820, margin: '0 auto', textWrap: 'balance'}}>{p.teaser}</div>
 					<div style={{...schrift(30, 600, 100), letterSpacing: 0, marginTop: 22, color: 'rgba(255,255,255,0.82)'}}>{p.teaserKlein}</div>
 				</div>
-				<div style={{position: 'absolute', left: 70, right: 70, opacity: f > 60 ? 1 : 0}}>
+				<div style={{position: 'absolute', left: 70, right: 70, opacity: g > 60 ? 1 : 0}}>
 					{p.logos && <LogoZeile t={oben} />}
 					{p.oben && <div style={{...schrift(52, 900), ...hoch(oben)}}>{p.oben}</div>}
 					<div

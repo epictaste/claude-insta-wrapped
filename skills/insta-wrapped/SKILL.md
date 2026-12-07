@@ -94,7 +94,7 @@ Gibt es `insta-wrapped/` schon (zweiter Lauf), nicht neu kopieren, nur neu rechn
 
 Dann rendern, was der Nutzer gewählt hat. Lass es im Hintergrund laufen:
 - Karussell: `npm run rendern` → `insta-wrapped/fertig/01-titel.mp4`, `02-…` usw., nur die gewählten Slides, ohne Ton.
-- Reel: `npm run reel` → `insta-wrapped/fertig/reel.mp4` (1080×1920, alle gewählten Slides hintereinander, mit demselben Soundtrack wie in der Vorschau).
+- Reel: `npm run reel` → `insta-wrapped/fertig/reel.mp4` (1080×1920, alle gewählten Slides hintereinander, kürzer als das Karussell: erste Slide 2 s ohne Teaser-Satz, jede weitere 4 s, mit dem Soundtrack aus der Vorschau, auf diese Längen gerechnet).
 
 ### 7. Prüfen und zeigen
 

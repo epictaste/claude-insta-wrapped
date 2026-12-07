@@ -27,12 +27,12 @@ export function bauSlides(d) {
 	story('Titel', {
 		thema: 'koralle',
 		form: 'ringe',
-		teaser: `Schnall dich an, ${handle}`,
-		teaserKlein: 'Dein Instagram-Jahr kommt.',
-		oben: `Das war ${d.jahr}`,
-		gross: 'Dein Insta\nWrapped',
+		teaser: '',
+		teaserKlein: '',
+		oben: d.handle ? 'Willkommen' : '',
+		gross: d.handle ? `@${d.handle}` : 'Willkommen',
 		unten: '',
-		klein: 'Dein Jahr als Creator in Zahlen.',
+		klein: `Dein Instagram-Jahr ${d.jahr}.`,
 		logos: true,
 	});
 
@@ -203,5 +203,5 @@ export function vorschauZeile(s) {
 	if (s.art === 'recap') return `${p.titel}: ${p.kacheln.map((k) => `${k.wert} ${k.label}`).join(', ')}. ${p.typ}`;
 	const gross = typeof p.gross === 'number' ? p.gross.toLocaleString('de-DE') : p.gross.replace('\n', ' ');
 	const kern = [p.oben, gross, p.unten].filter(Boolean).join(' ');
-	return `„${p.teaser}“ → ${kern}${p.klein ? `. ${p.klein}` : ''}`;
+	return `${p.teaser ? `„${p.teaser}“ → ` : ''}${kern}${p.klein ? `. ${p.klein}` : ''}`;
 }

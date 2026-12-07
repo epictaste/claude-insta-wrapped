@@ -92,12 +92,12 @@
       "props": {
         "thema": "koralle",
         "form": "ringe",
-        "teaser": "Schnall dich an, @dein.handle",
-        "teaserKlein": "Dein Instagram-Jahr kommt.",
-        "oben": "",
-        "gross": "Instagram\nWrapped",
-        "unten": "mit Claude erstellt",
-        "klein": "Dein Jahr 2026 als Creator.",
+        "teaser": "",
+        "teaserKlein": "",
+        "oben": "Willkommen",
+        "gross": "@dein.handle",
+        "unten": "",
+        "klein": "Dein Instagram-Jahr 2026.",
         "logos": true,
         "jetztLaeuft": "Insta Wrapped 2026 · @dein.handle"
       }
@@ -244,7 +244,7 @@
         "thema": "limette",
         "form": "band",
         "teaser": "Das war dein 2026, @dein.handle",
-        "teaserKlein": "Gemacht mit Claude.",
+        "teaserKlein": "Alles auf einen Blick.",
         "titel": "Instagram Wrapped 2026",
         "kacheln": [
           {

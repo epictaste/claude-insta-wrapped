@@ -1,6 +1,6 @@
 # claude-insta-wrapped
 
-Spotify hat Wrapped, Instagram nicht. Dieser Skill baut dir eins: Claude rechnet aus deinem Instagram-Datenexport deine echten Zahlen als Creator aus und rendert bis zu 11 animierte Slides im Look von Spotify Wrapped 2026, dazu eine Reel-Fassung (9:16) mit allen Slides hintereinander. Jede Slide ist ein eigenes MP4 (1080 × 1350, 6 Sekunden), zusammen ein Karussell zum Posten.
+Spotify hat Wrapped, Instagram nicht. Dieser Skill baut dir eins: Claude rechnet aus deinem Instagram-Datenexport deine echten Zahlen als Creator aus und rendert bis zu 11 animierte Slides im Look von Spotify Wrapped 2026, dazu eine kürzere Reel-Fassung (9:16) mit allen Slides hintereinander: erste Slide 2 Sekunden, jede weitere 4. Jede Slide ist ein eigenes MP4 (1080 × 1350, 6 Sekunden), zusammen ein Karussell zum Posten.
 
 **Die Slides:** Titel, Views, Top-Reel, erstes Reel, Follower, gepostete Reels, längste Serie, Glückstag, dein Lieblings-Creator, dein Insta-Typ und ein Recap mit deinen stärksten Zahlen.
 

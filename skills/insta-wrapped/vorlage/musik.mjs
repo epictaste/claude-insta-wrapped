@@ -29,13 +29,20 @@ function zufall(saat) {
 }
 
 /**
- * @param {number} anzahlSlides
+ * @param {number | number[]} slides Anzahl Slides (je 6 s) oder Sekunden je Slide, am besten Vielfache eines Takts (2 s)
  * @param {number} [sr]
  * @returns {{links: Float32Array, rechts: Float32Array, sr: number}}
  */
-export function erzeugeMusik(anzahlSlides, sr = 44100) {
-	const n = Math.max(1, anzahlSlides);
-	const dauer = n * SLIDE_SEKUNDEN;
+export function erzeugeMusik(slides, sr = 44100) {
+	const dauern = Array.isArray(slides) ? slides : Array(Math.max(1, slides)).fill(SLIDE_SEKUNDEN);
+	const n = dauern.length;
+	const starts = dauern.map((_, i) => dauern.slice(0, i).reduce((a, b) => a + b, 0));
+	const dauer = dauern.reduce((a, b) => a + b, 0);
+	const slideBei = (t) => {
+		let k = 0;
+		for (let i = 0; i < n; i++) if (t + 1e-6 >= starts[i]) k = i;
+		return k;
+	};
 	const len = Math.ceil(dauer * sr);
 	const L = new Float32Array(len);
 	const R = new Float32Array(len);
@@ -151,7 +158,7 @@ export function erzeugeMusik(anzahlSlides, sr = 44100) {
 	const takte = Math.ceil(dauer / TAKT);
 	for (let takt = 0; takt < takte; takt++) {
 		const t0 = takt * TAKT;
-		const slide = Math.floor(t0 / SLIDE_SEKUNDEN);
+		const slide = slideBei(t0);
 		const letzte = slide === n - 1;
 		const energie = slide === 0 ? 1 : letzte ? 4 : 3;
 		const akkord = AKKORDE[takt % 4];
@@ -169,10 +176,10 @@ export function erzeugeMusik(anzahlSlides, sr = 44100) {
 			if (energie >= 4 && s % 2 === 1) hat(t, 0.5, -0.3);
 			if (energie >= 3 && (s === 0 || s === 6 || s === 10)) glocke(t, akkord[[0, 6, 10].indexOf(s)] + 24);
 		}
-		if (t0 % SLIDE_SEKUNDEN === 0 && slide > 0) einschlag(t0);
+		if (slide > 0 && Math.abs(t0 - starts[slide]) < 1e-6) einschlag(t0);
 	}
 	// Vor dem ersten Drop zieht ein Rauschen hoch
-	if (n > 1) riser(SLIDE_SEKUNDEN - TAKT, TAKT);
+	if (n > 1) riser(Math.max(0, starts[1] - TAKT), Math.min(TAKT, starts[1]));
 
 	// Ende ausblenden, sanft begrenzen, Spitze auf etwa -1 dB
 	const aus = Math.min(len, Math.floor(1.5 * sr));

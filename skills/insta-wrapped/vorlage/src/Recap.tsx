@@ -19,11 +19,14 @@ export type RecapProps = {
 	/** Kleine Zeile unter dem Typ, z. B. wo man sein eigenes Wrapped bekommt */
 	hinweis?: string;
 	jetztLaeuft: string;
+	/** Reel: Einstieg und Tempo wie bei Story */
+	start?: number;
+	tempo?: number;
 };
 
 /** Abschluss-Slide: Teaser, dann die stärksten Zahlen als Raster wie die Wrapped-Summary-Karte */
 export function Recap(p: RecapProps) {
-	const f = useCurrentFrame();
+	const f = (p.start ?? 0) + useCurrentFrame() * (p.tempo ?? 1);
 	const {fps} = useVideoConfig();
 	const farbe = THEMEN[p.thema].text;
 	const teaserRein = interpolate(f, [4, 18], [0, 1], klemm);

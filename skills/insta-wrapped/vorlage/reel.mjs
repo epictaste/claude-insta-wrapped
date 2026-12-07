@@ -27,7 +27,9 @@ if (!ok) process.exit(1);
 
 if (!stumm) {
 	const daten = JSON.parse(fs.readFileSync('src/daten.json', 'utf8'));
-	fs.writeFileSync(ton, alsWav(erzeugeMusik((daten.slides ?? []).length)));
+	// Gleiche Längen wie das Reel in Root.tsx: erste Slide 2 s, jede weitere 4 s
+	const n = Math.max(1, (daten.slides ?? []).length);
+	fs.writeFileSync(ton, alsWav(erzeugeMusik(Array.from({length: n}, (_, i) => (i === 0 ? 2 : 4)))));
 	execFileSync(npx, ['remotion', 'ffmpeg', '-v', 'error', '-y', '-i', ohneTon, '-i', ton, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', datei], {stdio: ['ignore', 'ignore', 'inherit']});
 	fs.rmSync(ohneTon, {force: true});
 	fs.rmSync(ton, {force: true});
