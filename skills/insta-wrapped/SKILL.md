@@ -9,6 +9,14 @@ Macht aus dem Instagram-Datenexport eines Creators ein Wrapped: bis zu 11 animie
 
 `SKILL_DIR` ist der Ordner dieser SKILL.md.
 
+## In claude.ai (ohne Claude Code)
+
+Läufst du in claude.ai oder in der Claude-App im Chat (Code-Ausführung, Uploads unter `/mnt/user-data/uploads/`), gibt es nur die Browser-Vorschau als HTML-Datei. Videos gehen hier nicht, dafür braucht es Claude Code.
+1. Den Export suchst du unter `/mnt/user-data/uploads/`. Liegt eine ZIP da, entpack sie in einen eigenen Ordner. Den Ordner `messages` öffnest du nie.
+2. `node --version` prüfen. Rechnen wie in Schritt 3, die HTML-Datei aber direkt nach `/mnt/user-data/outputs/insta-wrapped-vorschau.html` schreiben. Nichts öffnen, nichts installieren.
+3. Die HTML-Datei als Download anbieten und die Textvorschau im Chat zeigen. Sag dazu: herunterladen, im Browser öffnen, Ton an, auf Play.
+4. Fragenblock wie in Schritt 4, nur Frage 1 und 2. Ändert der Nutzer etwas, neu rechnen und die neue Datei geben. Fragt er nach Videos: Das geht mit demselben Skill in Claude Code (Tab Code in der Claude-App).
+
 ## Ablauf
 
 Reihenfolge, die nie umgedreht wird: rechnen → Browser-Vorschau mit Ton zeigen → fragen → nur wenn der Nutzer Videos will: Dauer ansagen, nach dem OK installieren und rendern → prüfen und zeigen → übergeben. Für viele reicht die Vorschau, dann ist nach Schritt 4 Schluss.

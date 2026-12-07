@@ -27,6 +27,16 @@ In Claude Code:
 
 Claude entpackt den Export, rechnet deine Zahlen mit einem festen Skript aus und öffnet nach ein paar Sekunden dein Wrapped im Browser: alle Slides animiert, mit Soundtrack, ohne Installation. Danach entscheidest du in einem Fragenblock: welche Slides raus, welcher Insta-Typ und ob du Videos zum Posten willst. Wenn ja, sagt Claude dir, wie lange das Bauen dauert, und legt erst nach deinem OK los. Am Ende bekommst du ein Übersichtsbild aller Slides und die Videos in `insta-wrapped/fertig/`: die Slides fürs Karussell und ein Reel mit Ton. Deine Nachrichten (DMs) liest Claude nicht.
 
+## Ohne Claude Code: in claude.ai (nur die Vorschau)
+
+Ohne Claude Code geht die animierte Vorschau mit Ton auch direkt im Chat auf claude.ai. Videos gibt es dort nicht.
+
+1. Export wie unten anfordern und entpacken. Die Ordner `media` und `your_instagram_activity/messages` löschen (die Videos sind zu groß zum Hochladen, die Nachrichten gehören nicht in den Chat). Den Rest wieder als ZIP komprimieren.
+2. Den Skill als ZIP laden: [georgkinzel.de/downloads/insta-wrapped-skill.zip](https://georgkinzel.de/downloads/insta-wrapped-skill.zip)
+3. Neuer Chat auf claude.ai, beide ZIPs reinziehen und schreiben: „Mach mir mein Insta Wrapped. Den Skill findest du in insta-wrapped-skill.zip (lies zuerst die SKILL.md darin), mein Instagram-Export ist die andere ZIP.“
+
+Claude rechnet deine Zahlen aus und zeigt das Wrapped im Chat, zum Durchklicken und Herunterladen. Dafür muss in den Einstellungen die Code-Ausführung an sein.
+
 ## Wie es gebaut ist
 
 - `skills/insta-wrapped/scripts/rechnen.mjs` rechnet alle Werte aus dem Export (Zeitzone Europe/Berlin, deutsche und englische Exporte), `slides.mjs` macht daraus die Slide-Texte. Testreels zählen nicht als gepostete Reels.
