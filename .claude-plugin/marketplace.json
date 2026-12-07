@@ -1,5 +1,5 @@
 {
-  "name": "epictaste",
+  "name": "insta-wrapped",
   "metadata": { "description": "Instagram Wrapped für Creator, gebaut von Claude aus deinem Instagram-Datenexport." },
   "owner": { "name": "Georg Kinzel" },
   "plugins": [

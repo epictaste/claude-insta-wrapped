@@ -64,7 +64,7 @@ const teile = (ts) => {
 const MONATE = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
 const datumText = (tag) => {
 	const [, m, d] = tag.split('-').map(Number);
-	return `${d}. ${MONATE[m - 1]}`;
+	return `${d}.\u00A0${MONATE[m - 1]}`;
 };
 const tagNr = (tag) => Math.round(Date.UTC(...tag.split('-').map((x, i) => (i === 1 ? Number(x) - 1 : Number(x)))) / 86400000);
 const nrTag = (n) => new Date(n * 86400000).toISOString().slice(0, 10);
@@ -164,15 +164,23 @@ if (reels.length) {
 }
 
 // ---------- Gepostete Reels, Serie, Pause ----------
+// Testreels markiert der Export mit media_trial (status "active"). "graduated" = wurde später allen Followern gezeigt
+// und steht auf dem Profil, zählt also als echtes Reel. Serie und Pause zählen jeden Tag mit einem Post, auch Testreels.
 let postTage = [];
+let profilTage = null;
 let anzahlReels;
+let testreels = 0;
 for (const p of finde(/your_instagram_activity\/media\/reels\.json$/)) {
 	const d = lies(p);
-	const ts = [];
-	for (const e of d.ig_reels_media ?? []) for (const m of e.media ?? []) if (m.creation_timestamp) ts.push(m.creation_timestamp);
-	const imJahr = ts.filter((t) => teile(t).jahr === JAHR);
-	anzahlReels = imJahr.length;
-	postTage = imJahr.map((t) => teile(t).tag);
+	const media = [];
+	for (const e of d.ig_reels_media ?? []) for (const m of e.media ?? []) if (m.creation_timestamp && teile(m.creation_timestamp).jahr === JAHR) media.push(m);
+	anzahlReels = media.length;
+	postTage = media.map((m) => teile(m.creation_timestamp).tag);
+	if (media.some((m) => 'media_trial' in m)) {
+		const profil = media.filter((m) => !m.media_trial || m.media_trial.status === 'graduated');
+		testreels = media.length - profil.length;
+		profilTage = profil.map((m) => teile(m.creation_timestamp).tag);
+	}
 	merke('gepostet', p);
 }
 if (!postTage.length && reels.length) {
@@ -181,13 +189,21 @@ if (!postTage.length && reels.length) {
 }
 const reelsOverride = opt('reels');
 if (postTage.length) {
+	const zaehlTage = profilTage ?? postTage;
 	ergebnis.reels = {
-		anzahl: reelsOverride ? Number(reelsOverride) : ergebnis.reelsOhneKopien ?? anzahlReels,
-		mitKopien: anzahlReels,
-		quelle: reelsOverride ? 'vom Nutzer angegeben' : ergebnis.reelsOhneKopien ? 'ohne Testreel-Kopien (gleiche Caption)' : 'alle Reels im Export',
+		anzahl: reelsOverride ? Number(reelsOverride) : profilTage ? profilTage.length : ergebnis.reelsOhneKopien ?? anzahlReels,
+		mitTestreels: anzahlReels,
+		testreels,
+		quelle: reelsOverride
+			? 'vom Nutzer angegeben'
+			: profilTage
+				? 'Reels auf dem Profil, Testreels laut Export (media_trial) nicht gezählt'
+				: ergebnis.reelsOhneKopien
+					? 'ohne Testreel-Kopien (gleiche Caption)'
+					: 'alle Reels im Export',
 	};
 	const jeTag = {};
-	for (const t of postTage) jeTag[t] = (jeTag[t] ?? 0) + 1;
+	for (const t of zaehlTage) jeTag[t] = (jeTag[t] ?? 0) + 1;
 	const rekord = Object.entries(jeTag).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0];
 	ergebnis.reels.rekordTag = {tag: rekord[0], datum: datumText(rekord[0]), anzahl: rekord[1]};
 	ergebnis.reels.postTage = Object.keys(jeTag).length;

@@ -16,7 +16,7 @@ In Claude Code:
 
 ```
 /plugin marketplace add epictaste/claude-insta-wrapped
-/plugin install insta-wrapped@epictaste
+/plugin install insta-wrapped@insta-wrapped
 ```
 
 ## So geht's

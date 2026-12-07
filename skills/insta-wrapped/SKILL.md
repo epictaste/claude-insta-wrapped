@@ -34,7 +34,7 @@ Arbeite nie im Skill-Ordner. Kopier die Vorlage in den Arbeitsordner:
 
 ```bash
 cp -R "$SKILL_DIR/vorlage" ./insta-wrapped
-cd insta-wrapped && npm install
+cd insta-wrapped && npm install --no-audit --no-fund
 ```
 
 ### 4. Zahlen rechnen
@@ -43,7 +43,9 @@ cd insta-wrapped && npm install
 node "$SKILL_DIR/scripts/rechnen.mjs" <export-ordner> ./insta-wrapped/src/daten.json --jahr <jahr>
 ```
 
-Das Jahr ist das laufende Jahr, außer der Nutzer will ein anderes. Zeig dem Nutzer danach alle Werte als Tabelle (Wert und Datei aus `quelle`). Frag genau eine Sache nach: ob die Reel-Zahl stimmt. Das Skript zählt Reels mit gleicher Caption nur einmal, weil Testreels die Caption des echten Reels tragen. Nennt der Nutzer eine andere Zahl, rechne neu mit `--reels <zahl>`.
+Das Jahr ist das laufende Jahr, außer der Nutzer will ein anderes. Zeig dem Nutzer danach alle Werte als Tabelle (Wert und Datei aus `quelle`). Frag genau eine Sache nach: ob die Reel-Zahl stimmt. Das Skript zählt die Reels auf dem Profil. Testreels erkennt es am Feld `media_trial` im Export und zählt sie nicht mit, außer Instagram hat sie später allen Followern gezeigt (`graduated`). Für Serie und Pause zählt jeder Tag mit einem Post, auch mit Testreel. Nennt der Nutzer eine andere Zahl, rechne neu mit `--reels <zahl>`.
+
+Sag dem Nutzer dabei auch: Slide 9 nennt öffentlich den Account, von dem er am meisten gespeichert hat (`gespeichert.topAccount`).
 
 Regeln:
 - `daten.json` schreibt nur das Skript. Trag nie eine Zahl von Hand ein, schätz nichts.
@@ -56,14 +58,14 @@ Regeln:
 cd insta-wrapped && npm run rendern
 ```
 
-Das dauert ein paar Minuten, lass es im Hintergrund laufen. Ergebnis: `insta-wrapped/fertig/01-titel.mp4` bis `11-recap.mp4`. Fehlen Daten, sind es weniger Slides, die Nummern laufen trotzdem durch.
+Das dauert ein paar Minuten, lass es im Hintergrund laufen. Beim ersten Mal lädt Remotion vorher still einen eigenen Chrome herunter, das ist normal. Ergebnis: `insta-wrapped/fertig/01-titel.mp4` bis `11-recap.mp4`. Fehlen Daten, sind es weniger Slides, die Nummern laufen trotzdem durch.
 
 ### 6. Prüfen
 
 Zieh von jeder Slide ein Standbild bei 5,5 Sekunden und schau es dir an:
 
 ```bash
-cd insta-wrapped/fertig && for f in *.mp4; do npx remotion ffmpeg -v error -y -ss 5.5 -i "$f" -frames:v 1 "${f%.mp4}.png"; done
+cd insta-wrapped && for f in fertig/*.mp4; do npx remotion ffmpeg -v error -y -ss 5.5 -i "$f" -frames:v 1 "${f%.mp4}.png"; done
 ```
 
 Prüf: Kein Text abgeschnitten, kein Text in den bunten Formen, die Zahlen stimmen mit der Tabelle. Passt etwas nicht, sag es dem Nutzer und behebe es in `src/`, ohne den Look zu verändern.

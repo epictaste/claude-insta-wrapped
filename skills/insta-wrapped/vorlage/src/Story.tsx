@@ -12,7 +12,7 @@ export function AppRahmen({jetztLaeuft, teilen}: {jetztLaeuft: string; teilen: n
 		width: 64,
 		height: 64,
 		borderRadius: 999,
-		background: 'rgba(255,255,255,0.14)',
+		background: 'rgba(20,20,20,0.55)',
 		display: 'flex',
 		alignItems: 'center',
 		justifyContent: 'center',

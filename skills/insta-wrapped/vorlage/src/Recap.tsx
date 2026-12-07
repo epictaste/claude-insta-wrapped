@@ -48,13 +48,13 @@ export function Recap(p: RecapProps) {
 							const lang = k.wert.length;
 							return (
 								<div key={k.label} style={{opacity: Math.min(1, t * 1.4), transform: `scale(${0.86 + t * 0.14})`}}>
-									<div style={{...schrift(Math.min(104, Math.floor(620 / lang)), 900), letterSpacing: '-0.05em'}}>{k.wert}</div>
+									<div style={{...schrift(Math.min(104, Math.floor(620 / lang)), 900), letterSpacing: '-0.05em', height: 118, display: 'flex', alignItems: 'flex-end', justifyContent: 'center'}}>{k.wert}</div>
 									<div style={{...schrift(28, 700, 100), letterSpacing: 0, marginTop: 6, color: 'rgba(255,255,255,0.85)'}}>{k.label}</div>
 								</div>
 							);
 						})}
 					</div>
-					<div style={{...schrift(40, 900), marginTop: 48, ...hoch(interpolate(f, [116, 130], [0, 1], klemm))}}>{p.typ}</div>
+					<div style={{...schrift(40, 900), marginTop: 48, padding: '12px 30px', borderRadius: 999, background: 'rgba(20,20,20,0.45)', display: 'inline-block', ...hoch(interpolate(f, [116, 130], [0, 1], klemm))}}>{p.typ}</div>
 				</div>
 			</AbsoluteFill>
 			<AppRahmen jetztLaeuft={p.jetztLaeuft} teilen={interpolate(f, [120, 134], [0, 1], klemm)} />
