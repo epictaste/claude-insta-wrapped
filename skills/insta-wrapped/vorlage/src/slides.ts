@@ -89,7 +89,7 @@ if (d.reels) {
 		oben: 'Gepostet',
 		gross: d.reels.anzahl,
 		unten: 'Reels',
-		klein: d.reels.rekordTag.anzahl > 2 ? `Am ${d.reels.rekordTag.datum} waren es sogar ${de(d.reels.rekordTag.anzahl)} an einem Tag.` : `An ${de(d.reels.postTage)} verschiedenen Tagen.`,
+		klein: d.reels.rekordTag.anzahl >= 4 ? `Am ${d.reels.rekordTag.datum} waren es sogar ${de(d.reels.rekordTag.anzahl)} an einem Tag.` : '',
 	});
 }
 
@@ -122,21 +122,6 @@ if (d.wochentag) {
 	});
 }
 
-if (d.gespeichert && d.gespeichert.anzahl > 0) {
-	const top = d.gespeichert.topAccount ? `${de(d.gespeichert.topAnzahl)} davon von @${d.gespeichert.topAccount}.` : '';
-	const storys = d.storys ? ` Dazu ${de(d.storys.anzahl)} Storys angeschaut.` : '';
-	story('Gespeichert', {
-		thema: 'koralle',
-		form: 'ringe',
-		teaser: 'Und wenn du nicht postest?',
-		teaserKlein: 'Dann scrollst du.',
-		oben: 'Gespeichert',
-		gross: d.gespeichert.anzahl,
-		unten: 'Posts',
-		klein: `${top}${storys}`.trim(),
-	});
-}
-
 if (d.typ) {
 	const [artikel, ...rest] = d.typ.name.split(' ');
 	const antworten = d.antworten && d.antworten.eigene >= 50 ? ` Und ${de(d.antworten.eigene)} Antworten unter deinen eigenen Posts.` : '';
@@ -159,7 +144,6 @@ if (d.follower) kacheln.push({wert: de(d.follower.gesamt), label: 'Follower'});
 if (d.reels) kacheln.push({wert: de(d.reels.anzahl), label: 'Reels'});
 if (d.serie) kacheln.push({wert: de(d.serie.tage), label: 'Tage am Stück'});
 if (kacheln.length < 4 && d.topReel) kacheln.push({wert: de(d.topReel.views), label: 'Views Top-Reel'});
-if (kacheln.length < 4 && d.gespeichert) kacheln.push({wert: de(d.gespeichert.anzahl), label: 'gespeichert'});
 slides.push({
 	id: 'Recap',
 	art: 'recap',
@@ -171,6 +155,7 @@ slides.push({
 		titel: `Instagram Wrapped ${d.jahr}`,
 		kacheln: kacheln.slice(0, 4),
 		typ: d.typ ? `Typ: ${d.typ.name}` : '',
+		hinweis: 'Dein eigenes Wrapped: georgkinzel.de/wrapped',
 		jetztLaeuft: PILLE,
 	},
 });

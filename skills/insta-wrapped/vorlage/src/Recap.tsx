@@ -15,6 +15,8 @@ export type RecapProps = {
 	/** Vier Kacheln: große Zahl oder kurzer Text, darunter die Einheit */
 	kacheln: {wert: string; label: string}[];
 	typ: string;
+	/** Kleine Zeile unter dem Typ, z. B. wo man sein eigenes Wrapped bekommt */
+	hinweis?: string;
 	jetztLaeuft: string;
 };
 
@@ -55,6 +57,11 @@ export function Recap(p: RecapProps) {
 						})}
 					</div>
 					<div style={{...schrift(40, 900), marginTop: 48, padding: '12px 30px', borderRadius: 999, background: 'rgba(20,20,20,0.45)', display: 'inline-block', ...hoch(interpolate(f, [116, 130], [0, 1], klemm))}}>{p.typ}</div>
+					{p.hinweis && (
+						<div style={{marginTop: 22, ...hoch(interpolate(f, [126, 140], [0, 1], klemm))}}>
+							<div style={{...schrift(26, 600, 100), letterSpacing: 0, color: 'white', background: 'rgba(20,20,20,0.6)', padding: '10px 24px', borderRadius: 999, display: 'inline-block'}}>{p.hinweis}</div>
+						</div>
+					)}
 				</div>
 			</AbsoluteFill>
 			<AppRahmen jetztLaeuft={p.jetztLaeuft} teilen={interpolate(f, [120, 134], [0, 1], klemm)} />

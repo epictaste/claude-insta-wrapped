@@ -1,11 +1,11 @@
 ---
 name: insta-wrapped
-description: Use when the user wants their Instagram Wrapped or yearly recap as a creator from their Instagram data export, e.g. "mach mir mein Insta Wrapped", "Instagram Wrapped", "Jahresrückblick aus meinem Instagram-Export", "Wrapped für mein Insta". Computes real stats from the JSON export (views, top reel, followers, streak, lucky weekday, saves, creator type) with a fixed script and renders 11 animated slides as MP4 (1080×1350, 6 s each) in the Spotify-Wrapped-2026 look with Remotion, ready to post as an Instagram carousel.
+description: Use when the user wants their Instagram Wrapped or yearly recap as a creator from their Instagram data export, e.g. "mach mir mein Insta Wrapped", "Instagram Wrapped", "Jahresrückblick aus meinem Instagram-Export", "Wrapped für mein Insta". Computes real stats from the JSON export (views, top reel, followers, streak, lucky weekday, creator type) with a fixed script and renders 10 animated slides as MP4 (1080×1350, 6 s each) in the Spotify-Wrapped-2026 look with Remotion, ready to post as an Instagram carousel.
 ---
 
 # Insta Wrapped
 
-Macht aus dem Instagram-Datenexport eines Creators ein Wrapped zum Posten: 11 animierte Slides im Look von Spotify Wrapped 2026, jede ein eigenes MP4 für ein Karussell. Der Look steckt fertig in `vorlage/`, die Zahlen rechnet `scripts/rechnen.mjs`. Du baust nichts nach, du rechnest, prüfst und renderst.
+Macht aus dem Instagram-Datenexport eines Creators ein Wrapped zum Posten: 10 animierte Slides im Look von Spotify Wrapped 2026, jede ein eigenes MP4 für ein Karussell. Der Look steckt fertig in `vorlage/`, die Zahlen rechnet `scripts/rechnen.mjs`. Du baust nichts nach, du rechnest, prüfst und renderst.
 
 `SKILL_DIR` ist der Ordner dieser SKILL.md.
 
@@ -43,9 +43,7 @@ cd insta-wrapped && npm install --no-audit --no-fund
 node "$SKILL_DIR/scripts/rechnen.mjs" <export-ordner> ./insta-wrapped/src/daten.json --jahr <jahr>
 ```
 
-Das Jahr ist das laufende Jahr, außer der Nutzer will ein anderes. Zeig dem Nutzer danach alle Werte als Tabelle (Wert und Datei aus `quelle`) und hol sein OK. Alle Reels zählen, auch Testreels. Will der Nutzer trotzdem eine andere Reel-Zahl, rechne neu mit `--reels <zahl>`.
-
-Sag dem Nutzer dabei auch: Slide 9 nennt öffentlich den Account, von dem er am meisten gespeichert hat (`gespeichert.topAccount`).
+Das Jahr ist das laufende Jahr, außer der Nutzer will ein anderes. Zeig dem Nutzer danach alle Werte als Tabelle (Wert und Datei aus `quelle`) und hol sein OK. Als gepostete Reels zählen die Reels auf dem Profil, Testreels (im Export mit `media_trial` markiert) nicht. Für die Serie zählt jeder Tag mit einem Post. Will der Nutzer eine andere Reel-Zahl, rechne neu mit `--reels <zahl>`.
 
 Regeln:
 - `daten.json` schreibt nur das Skript. Trag nie eine Zahl von Hand ein, schätz nichts.
@@ -59,7 +57,7 @@ Regeln:
 cd insta-wrapped && npm run rendern
 ```
 
-Das dauert ein paar Minuten, lass es im Hintergrund laufen. Beim ersten Mal lädt Remotion vorher still einen eigenen Chrome herunter, das ist normal. Ergebnis: `insta-wrapped/fertig/01-titel.mp4` bis `11-recap.mp4`. Fehlen Daten, sind es weniger Slides, die Nummern laufen trotzdem durch.
+Das dauert ein paar Minuten, lass es im Hintergrund laufen. Beim ersten Mal lädt Remotion vorher still einen eigenen Chrome herunter, das ist normal. Ergebnis: `insta-wrapped/fertig/01-titel.mp4` bis `10-recap.mp4`. Fehlen Daten, sind es weniger Slides, die Nummern laufen trotzdem durch.
 
 ### 6. Prüfen
 
@@ -76,6 +74,7 @@ Prüf: Kein Text abgeschnitten, kein Text in den bunten Formen, die Zahlen stimm
 Nenn den Ordner `insta-wrapped/fertig/` und sag kurz, wie man postet:
 - Neuer Beitrag in Instagram, alle MP4s in der Reihenfolge der Nummern auswählen, Format 4:5.
 - Die Clips haben keinen Ton. Musik beim Posten in Instagram auswählen.
+- Schlag eine Caption vor, die der Nutzer anpassen kann, zum Beispiel: „Das war mein Instagram Wrapped 2026, gebaut mit Claude. Wie du dein eigenes machst, steht auf georgkinzel.de/wrapped“. Kein Kommentar-Wort, keine DM-Automation.
 
 ## Änderungen auf Wunsch
 

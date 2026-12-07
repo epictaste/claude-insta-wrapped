@@ -1,8 +1,8 @@
 # claude-insta-wrapped
 
-Spotify hat Wrapped, Instagram nicht. Dieser Skill baut dir eins: Claude rechnet aus deinem Instagram-Datenexport deine echten Zahlen als Creator aus und rendert 11 animierte Slides im Look von Spotify Wrapped 2026. Jede Slide ist ein eigenes MP4 (1080 × 1350, 6 Sekunden), zusammen ein Karussell zum Posten.
+Spotify hat Wrapped, Instagram nicht. Dieser Skill baut dir eins: Claude rechnet aus deinem Instagram-Datenexport deine echten Zahlen als Creator aus und rendert 10 animierte Slides im Look von Spotify Wrapped 2026. Jede Slide ist ein eigenes MP4 (1080 × 1350, 6 Sekunden), zusammen ein Karussell zum Posten.
 
-**Die Slides:** Titel, Views, Top-Reel, erstes Reel, Follower, gepostete Reels, längste Serie, Glückstag, gespeicherte Posts, dein Insta-Typ und ein Recap mit deinen stärksten Zahlen.
+**Die Slides:** Titel, Views, Top-Reel, erstes Reel, Follower, gepostete Reels, längste Serie, Glückstag, dein Insta-Typ und ein Recap mit deinen stärksten Zahlen.
 
 ## Was du brauchst
 
@@ -29,7 +29,7 @@ Claude entpackt den Export, rechnet deine Zahlen mit einem festen Skript aus, ze
 
 ## Wie es gebaut ist
 
-- `skills/insta-wrapped/scripts/rechnen.mjs` rechnet alle Werte aus dem Export (Zeitzone Europe/Berlin, deutsche und englische Exporte). Testreels mit gleicher Caption zählen einmal.
+- `skills/insta-wrapped/scripts/rechnen.mjs` rechnet alle Werte aus dem Export (Zeitzone Europe/Berlin, deutsche und englische Exporte). Testreels zählen nicht als gepostete Reels.
 - `skills/insta-wrapped/vorlage/` ist ein [Remotion](https://www.remotion.dev)-Projekt mit dem fertigen Look: Holo-Formen per SVG-Filter, Schrift Archivo (SIL Open Font License), App-Rahmen wie in der Wrapped-Story.
 
 Remotion ist für Einzelpersonen und kleine Firmen kostenlos, siehe [Remotion-Lizenz](https://www.remotion.dev/license). Spotify und Instagram sind Marken ihrer Inhaber, dieses Projekt hat nichts mit ihnen zu tun.

@@ -5,7 +5,7 @@
   "plugins": [
     {
       "name": "insta-wrapped",
-      "description": "Instagram Wrapped für Creator: echte Zahlen aus deinem Export, 11 animierte Slides als MP4 fürs Karussell.",
+      "description": "Instagram Wrapped für Creator: echte Zahlen aus deinem Export, 10 animierte Slides als MP4 fürs Karussell.",
       "author": { "name": "Georg Kinzel" },
       "source": "./",
       "category": "productivity",
