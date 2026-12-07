@@ -1,0 +1,15 @@
+{
+  "name": "epictaste",
+  "metadata": { "description": "Instagram Wrapped für Creator, gebaut von Claude aus deinem Instagram-Datenexport." },
+  "owner": { "name": "Georg Kinzel" },
+  "plugins": [
+    {
+      "name": "insta-wrapped",
+      "description": "Instagram Wrapped für Creator: echte Zahlen aus deinem Export, 11 animierte Slides als MP4 fürs Karussell.",
+      "author": { "name": "Georg Kinzel" },
+      "source": "./",
+      "category": "productivity",
+      "homepage": "https://github.com/epictaste/claude-insta-wrapped"
+    }
+  ]
+}

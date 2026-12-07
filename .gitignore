@@ -1,0 +1,4 @@
+node_modules/
+fertig/
+.DS_Store
+*.log

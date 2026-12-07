@@ -1,0 +1,21 @@
+{
+  "jahr": 2026,
+  "hinweis": "Beispieldaten für die Vorschau. scripts/rechnen.mjs überschreibt diese Datei mit deinen echten Zahlen.",
+  "quelle": {},
+  "handle": "dein.handle",
+  "views": 125400,
+  "ersterReel": {"tag": "2026-02-03", "datum": "3. Februar", "views": 312},
+  "topReel": {"tag": "2026-09-17", "datum": "17. September", "views": 18250, "kommentare": 214, "name": "GUIDE-Reel"},
+  "faktor": 58,
+  "reelsMitInsights": 64,
+  "reelsOhneKopien": 60,
+  "wochentag": {"bester": "Dienstag", "besterSchnitt": 2840, "schwaechster": "Sonntag", "schwaechsterSchnitt": 910, "besteStunde": 18, "besteStundeSchnitt": 3120},
+  "reels": {"anzahl": 60, "mitKopien": 64, "quelle": "ohne Testreel-Kopien (gleiche Caption)", "rekordTag": {"tag": "2026-10-02", "datum": "2. Oktober", "anzahl": 3}, "postTage": 55},
+  "serie": {"tage": 9, "ab": "4. Oktober"},
+  "pause": {"tage": 26, "ab": "12. Juli"},
+  "follower": {"gesamt": 1480, "neuImJahr": 1320, "ersterImJahr": "2. Januar", "allerErster": null, "besterTag": {"tag": "2026-09-18", "datum": "18. September", "plus": 96}},
+  "gespeichert": {"anzahl": 212, "topAccount": "beispiel.account", "topAnzahl": 14},
+  "storys": {"anzahl": 640, "seit": "5. November"},
+  "antworten": {"eigene": 380, "alle": 455},
+  "typ": {"name": "Das Comeback", "warum": "26 Tage Pause, und trotzdem weitergemacht."}
+}

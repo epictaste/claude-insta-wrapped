@@ -1,0 +1,20 @@
+{
+  "name": "insta-wrapped",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Instagram Wrapped für Creator: 11 animierte Slides im Wrapped-Look, gerendert mit Remotion",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "rendern": "node rendern.mjs"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.424",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.424"
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "typescript": "^5.7"
+  }
+}
