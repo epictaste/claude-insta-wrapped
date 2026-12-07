@@ -6,7 +6,7 @@ import {schrift, THEMEN, type ThemaName} from './theme';
 const klemm = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const ausEase = (t: number): number => 1 - Math.pow(1 - t, 4);
 
-/** App-Rahmen wie in den Wrapped-Stories: Zurück, „läuft gerade“-Pille, Ton oben; Weiter + Teilen unten. */
+/** App-Rahmen: „läuft gerade“-Pille und Ton oben; Teilen unten mittig, Weiter unten rechts. */
 export function AppRahmen({jetztLaeuft, teilen}: {jetztLaeuft: string; teilen: number}) {
 	const knopf: React.CSSProperties = {
 		width: 64,
@@ -21,11 +21,8 @@ export function AppRahmen({jetztLaeuft, teilen}: {jetztLaeuft: string; teilen: n
 	return (
 		<AbsoluteFill style={{pointerEvents: 'none'}}>
 			<div style={{position: 'absolute', top: 40, left: 40, right: 40, display: 'flex', alignItems: 'center', justifyContent: 'space-between'}}>
-				<div style={knopf}>
-					<svg width="26" height="26" viewBox="0 0 24 24">
-						<path d="M15 4 L7 12 L15 20" stroke="white" strokeWidth="2.6" fill="none" strokeLinecap="round" />
-					</svg>
-				</div>
+				{/* Platzhalter, damit die Pille mittig bleibt */}
+				<div style={{width: 64, height: 64}} />
 				<div
 					style={{
 						...schrift(24, 700, 100),
@@ -53,11 +50,11 @@ export function AppRahmen({jetztLaeuft, teilen}: {jetztLaeuft: string; teilen: n
 					</svg>
 				</div>
 			</div>
-			<div style={{position: 'absolute', bottom: 44, left: 44, color: 'white', ...schrift(18, 600, 100), letterSpacing: 0}}>
+			<div style={{position: 'absolute', bottom: 44, right: 44, display: 'flex', flexDirection: 'column', alignItems: 'center', color: 'white', ...schrift(18, 600, 100), letterSpacing: 0}}>
 				<div style={{marginBottom: 10, textShadow: '0 0 8px rgba(0,0,0,0.9), 0 0 2px #000'}}>Weiter</div>
 				<div style={{...knopf, width: 56, height: 56, background: 'rgba(20,20,20,0.6)'}}>
 					<svg width="24" height="24" viewBox="0 0 24 24">
-						<path d="M12 4 V20 M5 13 L12 20 L19 13" stroke="white" strokeWidth="2.4" fill="none" strokeLinecap="round" />
+						<path d="M4 12 H20 M13 5 L20 12 L13 19" stroke="white" strokeWidth="2.4" fill="none" strokeLinecap="round" />
 					</svg>
 				</div>
 			</div>
