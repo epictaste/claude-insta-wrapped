@@ -1,6 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Easing, Img, interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
-import {SPARK_URL} from './assets';
+import {AbsoluteFill, Easing, interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
 import {HoloBg, type FormName} from './HoloBg';
 import {schrift, THEMEN, type ThemaName} from './theme';
 
@@ -102,13 +101,11 @@ function InstaIcon({groesse}: {groesse: number}) {
 	);
 }
 
-/** Claude × Instagram, wie Spotify sein Logo über die Ankündigung setzt */
+/** Instagram-Logo über der Überzeile, wie Spotify sein Logo über die Ankündigung setzt */
 export function LogoZeile({t}: {t: number}) {
 	return (
-		<div style={{display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 30, marginBottom: 34, opacity: t, transform: `scale(${0.8 + t * 0.2})`}}>
-			<Img src={SPARK_URL} style={{width: 112, height: 112}} />
-			<div style={{...schrift(64, 500, 100), color: 'white', letterSpacing: 0}}>×</div>
-			<InstaIcon groesse={112} />
+		<div style={{display: 'flex', justifyContent: 'center', alignItems: 'center', marginBottom: 34, opacity: t, transform: `scale(${0.8 + t * 0.2})`}}>
+			<InstaIcon groesse={120} />
 		</div>
 	);
 }
@@ -127,7 +124,7 @@ export type StoryProps = {
 	unten: string;
 	klein: string;
 	jetztLaeuft: string;
-	/** Claude- und Instagram-Logo über der Überzeile (Titel-Slide) */
+	/** Instagram-Logo über der Überzeile (Titel-Slide) */
 	logos?: boolean;
 };
 
@@ -177,7 +174,7 @@ export function Story(p: StoryProps) {
 					>
 						{typeof p.gross === 'number' ? Math.round(p.gross * zaehl).toLocaleString('de-DE') : p.gross}
 					</div>
-					<div style={{...schrift(62, 900), ...hoch(unten)}}>{p.unten}</div>
+					{p.unten && <div style={{...schrift(62, 900), ...hoch(unten)}}>{p.unten}</div>}
 					<div style={{...schrift(28, 600, 100), letterSpacing: 0, margin: '24px auto 0', maxWidth: 760, textWrap: 'balance', ...hoch(klein)}}>{p.klein}</div>
 				</div>
 			</AbsoluteFill>

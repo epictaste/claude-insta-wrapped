@@ -29,10 +29,10 @@ export function bauSlides(d) {
 		form: 'ringe',
 		teaser: `Schnall dich an, ${handle}`,
 		teaserKlein: 'Dein Instagram-Jahr kommt.',
-		oben: '',
-		gross: 'Instagram\nWrapped',
-		unten: 'mit Claude erstellt',
-		klein: `Dein Jahr ${d.jahr} als Creator.`,
+		oben: `Das war ${d.jahr}`,
+		gross: 'Dein Insta\nWrapped',
+		unten: '',
+		klein: 'Dein Jahr als Creator in Zahlen.',
 		logos: true,
 	});
 
@@ -185,7 +185,7 @@ export function bauSlides(d) {
 			thema: 'limette',
 			form: 'band',
 			teaser: `Das war dein ${d.jahr}, ${handle}`,
-			teaserKlein: 'Gemacht mit Claude.',
+			teaserKlein: 'Alles auf einen Blick.',
 			titel: `Instagram Wrapped ${d.jahr}`,
 			kacheln: kacheln.slice(0, 4),
 			typ: d.typ ? `Typ: ${d.typ.name}` : '',
